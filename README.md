@@ -131,139 +131,102 @@ Editable mode keeps the checkout connected to Python, so local code changes are 
 
 ## Running
 
-Ensure you have activated the OrangeMP environment. If following the conda instructions:
+Ensure you have activated the OrangeMP environment.
+
+If following the conda instructions:
 
 ```Shell
 conda activate orangemp
 ``` 
 
-Run:
+If following the `venv` instructions:
+
+```Shell
+source .venv/bin/activate
+```
+
+Start OrangeMP with:
 
 ```Shell
 orange-canvas
 ```
 
-or:
+You can also run the canvas module directly:
 
 ```Shell
 python3 -m Orange.canvas
 ```
 
-If you are using this repository checkout with the included launcher, you can also run:
+For a quieter development startup:
+
+```Shell
+python3 -m Orange.canvas -l 2 --no-splash --no-welcome
+```
+
+Add `--clear-widget-settings` to clear the widget settings before start.
+
+The included helper script is mainly for this local checkout when a `.venv` environment exists:
 
 ```Shell
 ./run-orange-source.sh
 ```
 
-The OrangeMP widgets appear in the **Visualize** category as **Fit Y by X** and **Fit Y by X - Oneway**.
+The OrangeMP widgets appear in the **Visualize** category as **Fit Y by X** and **Fit Y by X - Oneway**. Starting up for the first time may take a while.
 
-Starting up for the first time may take a while.
+## Developing OrangeMP
 
+OrangeMP development currently happens on the `jmp-fit-y-by-x-development` branch. Keep changes on a feature or development branch and push to the `guohongnz/OrangeMP` fork.
 
-## Developing
-
-[![GitHub Actions](https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Fbiolab%2Forange3%2Fbadge&label=build)](https://actions-badge.atrox.dev/biolab/orange3/goto) [![codecov](https://img.shields.io/codecov/c/github/biolab/orange3)](https://codecov.io/gh/biolab/orange3) [![Contributor count](https://img.shields.io/github/contributors-anon/biolab/orange3)](https://github.com/biolab/orange3/graphs/contributors) [![Latest GitHub commit](https://img.shields.io/github/last-commit/biolab/orange3)](https://github.com/biolab/orange3/commits/master)
-
-Want to write a widget? [Use the Orange3 example add-on template.](https://github.com/biolab/orange3-example-addon)
-
-Want to get involved? Join us on [Discord](https://discord.gg/FWrfeXV), introduce yourself in #general! 
-
-Take a look at our [contributing guide](https://github.com/irgolic/orange3/blob/README-shields/CONTRIBUTING.md) and [style guidelines](https://github.com/biolab/orange-widget-base/wiki/Widget-UI).
-
-Check out our widget development [docs](https://orange-widget-base.readthedocs.io/en/latest/?badge=latest) for a comprehensive guide on writing Orange widgets.
-
-### The Orange ecosystem
-
-The development of core Orange is primarily split into three repositories:
-
-[biolab/orange-canvas-core](https://www.github.com/biolab/orange-canvas-core) implements the canvas,  
-[biolab/orange-widget-base](https://www.github.com/biolab/orange-widget-base) is a handy widget GUI library,  
-[biolab/orange3](https://www.github.com/biolab/orange3) brings it all together and implements the base data mining toolbox.	
-
-Additionally, add-ons implement additional widgets for more specific use cases. [Anyone can write an add-on.](https://github.com/biolab/orange3-example-addon) Some of our first-party add-ons:
-
-- [biolab/orange3-text](https://www.github.com/biolab/orange3-text)
-- [biolab/orange3-bioinformatics](https://www.github.com/biolab/orange3-bioinformatics)
-- [biolab/orange3-timeseries](https://www.github.com/biolab/orange3-timeseries)    
-- [biolab/orange3-single-cell](https://www.github.com/biolab/orange3-single-cell)    
-- [biolab/orange3-imageanalytics](https://www.github.com/biolab/orange3-imageanalytics)    
-- [biolab/orange3-educational](https://www.github.com/biolab/orange3-educational)    
-- [biolab/orange3-geo](https://www.github.com/biolab/orange3-geo)    
-- [biolab/orange3-associate](https://www.github.com/biolab/orange3-associate)    
-- [biolab/orange3-network](https://www.github.com/biolab/orange3-network)
-- [biolab/orange3-explain](https://www.github.com/biolab/orange3-explain)
-
-### Setting up for core Orange development
-
-First, fork the repository by pressing the fork button in the top-right corner of this page.
-
-Set your GitHub username,
+### Recommended workflow
 
 ```Shell
-export MY_GITHUB_USERNAME=replaceme
+git switch jmp-fit-y-by-x-development
+git pull
 ```
 
-create a conda environment, clone your fork, and install it:
+Make and test your changes, then commit and push:
 
 ```Shell
-conda create python=3.12 --yes --name orange3
-conda activate orange3
-
-git clone ssh://git@github.com/$MY_GITHUB_USERNAME/orange3
-
-# Install PyQt. This will install PyQt6; you can also use PyQt5
-pip install -r orange3/requirements-pyqt.txt
-pip install -e orange3
+git status
+git add <changed-files>
+git commit -m "Describe your change"
+git push
 ```
 
-Now you're ready to work with git. See GitHub's guides on [pull requests](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/proposing-changes-to-your-work-with-pull-requests), [forks](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/working-with-forks) if you're unfamiliar. If you're having trouble, get in touch on [Discord](https://discord.gg/FWrfeXV).
+### Key OrangeMP files
 
-#### Running
+- `Orange/widgets/visualize/owfitybyx.py`: continuous Y by continuous X bivariate analysis.
+- `Orange/widgets/visualize/owfitybyxoneway.py`: continuous Y by categorical X oneway analysis.
+- `Orange/widgets/visualize/tests/test_owfitybyx.py`: focused tests for the bivariate widget.
+- `Orange/widgets/visualize/tests/test_owfitybyxoneway.py`: focused tests for the oneway widget.
+- `run-orange-source.sh`: local convenience launcher for a `.venv` checkout.
 
-Run Orange with `python -m Orange.canvas` (after activating the conda environment).
+### Running focused checks
 
-`python -m Orange.canvas -l 2 --no-splash --no-welcome` will skip the splash screen and welcome window, and output more debug info. Use `-l 4` for more.
-
-Add `--clear-widget-settings` to clear the widget settings before start.
-
-To explore the dark side of the Orange, try `--style=fusion:breeze-dark`
-
-Argument `--help` lists all available options.
-
-To run tests, use `unittest Orange.tests Orange.widgets.tests`
-
-
-### Setting up for development of all components
-
-Should you wish to contribute Orange's base components (the widget base and the canvas), you must also clone these two repositories from Github instead of installing them as dependencies of Orange3.
-
-First, fork all the repositories to which you want to contribute. 
-
-Set your GitHub username,
+Compile the OrangeMP widget files:
 
 ```Shell
-export MY_GITHUB_USERNAME=replaceme
+python3 -m py_compile \
+    Orange/widgets/visualize/owfitybyx.py \
+    Orange/widgets/visualize/owfitybyxoneway.py
 ```
 
-create a conda environment, clone your forks, and install them:
+Run the focused widget tests:
 
 ```Shell
-conda create python=3.12 --yes --name orange3
-conda activate orange3
-
-# Install PyQT and PyQtWebEngine. You can also use PyQt6
-pip install -r requirements-pyqt.txt
-
-git clone ssh://git@github.com/$MY_GITHUB_USERNAME/orange-widget-base
-pip install -e orange-widget-base
-
-git clone ssh://git@github.com/$MY_GITHUB_USERNAME/orange-canvas-core
-pip install -e orange-canvas-core
-
-git clone ssh://git@github.com/$MY_GITHUB_USERNAME/orange3
-pip install -e orange3
-
-# Repeat for any add-on repositories
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v \
+    Orange.widgets.visualize.tests.test_owfitybyx \
+    Orange.widgets.visualize.tests.test_owfitybyxoneway
 ```
 
-It's crucial to install `orange-base-widget` and `orange-canvas-core` before `orange3` to ensure that `orange3` will use your local versions.
+For broader upstream Orange checks, use the existing Orange test commands from the upstream project, but expect the full suite to take longer and require more optional dependencies.
+
+### Upstream relationship
+
+OrangeMP is built on top of upstream Orange. The main upstream components are:
+
+- [biolab/orange3](https://www.github.com/biolab/orange3): the base data mining toolbox.
+- [biolab/orange-canvas-core](https://www.github.com/biolab/orange-canvas-core): the canvas framework.
+- [biolab/orange-widget-base](https://www.github.com/biolab/orange-widget-base): the widget GUI library.
+
+Changes specific to OrangeMP should stay in this fork unless they are intentionally prepared for contribution back to upstream Orange.
