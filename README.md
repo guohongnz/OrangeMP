@@ -1,25 +1,29 @@
+<h1 align="center">OrangeMP</h1>
+
 <p align="center">
-    <a href="https://orange.biolab.si/download">
-    <img src="https://raw.githubusercontent.com/irgolic/orange3/README-shields/distribute/orange-title.png" alt="Orange Data Mining" height="200">
-    </a>
+    <strong>JMP-inspired exploratory analysis in an Orange workflow environment.</strong>
 </p>
 <p align="center">
-    <a href="https://orange.biolab.si/download" alt="Latest release">
-        <img src="https://img.shields.io/github/v/release/biolab/orange3?label=download" />
+    <a href="https://github.com/guohongnz/OrangeMP/tree/jmp-fit-y-by-x-development" alt="Development branch">
+        <img src="https://img.shields.io/badge/branch-jmp--fit--y--by--x--development-blue" />
     </a>
-    <a href="https://orange3.readthedocs.io/en/latest/?badge=latest" alt="Documentation">
-        <img src="https://readthedocs.org/projects/orange3/badge/?version=latest">
+    <a href="https://github.com/guohongnz/OrangeMP" alt="GitHub repository">
+        <img src="https://img.shields.io/badge/GitHub-OrangeMP-black?logo=github" />
     </a>
-    <a href="https://discord.gg/FWrfeXV" alt="Discord">
-        <img src="https://img.shields.io/discord/633376992607076354?logo=discord&color=7389D8&logoColor=white&label=Discord">                                                                                                                                                                                                                                                  </a>
+    <a href="https://github.com/biolab/orange3" alt="Forked from Orange">
+        <img src="https://img.shields.io/badge/forked%20from-Orange-orange" />
+    </a>
 </p>
 
-# Orange Data Mining
-[Orange] is a data mining and visualization toolbox for novice and expert alike. To explore data with Orange, one requires __no programming or in-depth mathematical knowledge__. We believe that workflow-based data science tools democratize data science by hiding complex underlying mechanics and exposing intuitive concepts. Anyone who owns data, or is motivated to peek into data, should have the means to do so.
+# OrangeMP
+
+OrangeMP is a development fork of [Orange] that adds JMP-inspired exploratory analysis tools to Orange's visual programming environment. It keeps Orange's approachable workflow model while expanding the statistical analysis experience for users who want richer bivariate fitting, group comparison, fit reports, diagnostics, and reusable output tables.
+
+OrangeMP currently builds on upstream Orange rather than replacing it. The original Orange project remains the foundation for the canvas, data tables, widget system, visualization framework, and much of the machine-learning toolbox.
 
 ## OrangeMP development direction
 
-OrangeMP is a development fork of Orange focused on adding JMP-inspired exploratory analysis workflows while preserving the visual programming style, widget conventions, and data-table interoperability of Orange. The current work concentrates on richer bivariate and oneway analysis tools for users who want to move quickly from visual exploration to statistical summaries, model diagnostics, and reusable output tables.
+OrangeMP focuses on adding JMP-inspired exploratory analysis workflows while preserving the visual programming style, widget conventions, and data-table interoperability of Orange. The current work concentrates on richer bivariate and oneway analysis tools for users who want to move quickly from visual exploration to statistical summaries, model diagnostics, and reusable output tables.
 
 This fork currently adds two Visualize-category widgets:
 
