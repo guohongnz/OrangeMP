@@ -67,23 +67,6 @@ Key capabilities include:
 
 The widget follows Orange conventions for settings, reports, and outputs while using `numpy` and `scipy` for practical statistical parity.
 
-### Running this fork from source
-
-If you are working from this repository checkout, use the local launcher:
-
-```Shell
-./run-orange-source.sh
-```
-
-If the script is not executable yet, run:
-
-```Shell
-chmod +x run-orange-source.sh
-./run-orange-source.sh
-```
-
-The new widgets are available from the **Visualize** category after startup.
-
 <p align="center">
     <a href="https://orange.biolab.si/download">
     <img src="https://raw.githubusercontent.com/irgolic/orange3/README-shields/distribute/orange-example-tall.png" alt="Example Workflow">
@@ -93,64 +76,86 @@ The new widgets are available from the **Visualize** category after startup.
 [Orange]: https://orange.biolab.si/
 
 
-## Installing
+## Installing OrangeMP
 
-### Easy installation
+OrangeMP is currently distributed as a source-based development fork. The official Orange installers, conda package, pip package, and Windows `winget` package install upstream Orange; they do not include the OrangeMP Fit Y by X widgets from this branch.
 
-For easy installation, [Download](https://orange.biolab.si/download) the latest released Orange version from our website. To install an add-on, head to `Options -> Add-ons...` in the menu bar.
-
-### Installing with Conda
-
-First, install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) for your OS. 
-
-Then, create a new conda environment, and install orange3:
+### Clone this fork
 
 ```Shell
-# Add conda-forge to your channels for access to the latest release
-conda config --add channels conda-forge
-
-# Perhaps enforce strict conda-forge priority
-conda config --set channel_priority strict
-
-# Create and activate an environment for Orange
-conda create python=3.12 --yes --name orange3
-conda activate orange3
-
-# Install Orange
-conda install orange3
+git clone https://github.com/guohongnz/OrangeMP.git
+cd OrangeMP
+git switch jmp-fit-y-by-x-development
 ```
 
-For installation of an add-on, use:
-```Shell
-conda install orange3-<addon name>
-```
-[See specific add-on repositories for details.](https://github.com/biolab/)
+### Create an environment
 
+Python 3.12 is recommended because it matches current upstream Orange development.
 
-### Installing with pip
-
-We recommend using our [standalone installer](https://orange.biolab.si/download) or conda, but Orange is also installable with pip. You will need a C/C++ compiler (on Windows we suggest using Microsoft Visual Studio Build Tools).
-Orange needs PyQt to run. Install either:
-- PyQt6 and PyQt6-WebEngine: `pip install PyQt6 PyQt6-WebEngine` (suggested)
-- PyQt5 and PyQtWebEngine: `pip install PyQt5 PyQtWebEngine`
-
-### Installing with winget (Windows only)
-
-To install Orange with [winget](https://docs.microsoft.com/en-us/windows/package-manager/winget/), run:
+With conda:
 
 ```Shell
-winget install --id  UniversityofLjubljana.Orange 
+conda create python=3.12 --yes --name orangemp
+conda activate orangemp
 ```
+
+Or with `venv`:
+
+```Shell
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+### Install GUI dependencies
+
+OrangeMP needs Qt bindings to run the canvas. PyQt6 is recommended:
+
+```Shell
+pip install -r requirements-pyqt.txt
+```
+
+If you need to install Qt bindings manually, use:
+
+```Shell
+pip install PyQt6 PyQt6-WebEngine
+```
+
+### Install OrangeMP in editable mode
+
+```Shell
+pip install -e .
+```
+
+Editable mode keeps the checkout connected to Python, so local code changes are picked up without reinstalling the package.
 
 ## Running
 
-Ensure you've activated the correct virtual environment. If following the above conda instructions:
+Ensure you have activated the OrangeMP environment. If following the conda instructions:
 
 ```Shell
-conda activate orange3
+conda activate orangemp
 ``` 
 
-Run `orange-canvas` or `python3 -m Orange.canvas`. Add `--help` for a list of program options.
+Run:
+
+```Shell
+orange-canvas
+```
+
+or:
+
+```Shell
+python3 -m Orange.canvas
+```
+
+If you are using this repository checkout with the included launcher, you can also run:
+
+```Shell
+./run-orange-source.sh
+```
+
+The OrangeMP widgets appear in the **Visualize** category as **Fit Y by X** and **Fit Y by X - Oneway**.
 
 Starting up for the first time may take a while.
 
