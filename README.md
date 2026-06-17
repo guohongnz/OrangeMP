@@ -17,6 +17,69 @@
 # Orange Data Mining
 [Orange] is a data mining and visualization toolbox for novice and expert alike. To explore data with Orange, one requires __no programming or in-depth mathematical knowledge__. We believe that workflow-based data science tools democratize data science by hiding complex underlying mechanics and exposing intuitive concepts. Anyone who owns data, or is motivated to peek into data, should have the means to do so.
 
+## OrangeMP development direction
+
+OrangeMP is a development fork of Orange focused on adding JMP-inspired exploratory analysis workflows while preserving the visual programming style, widget conventions, and data-table interoperability of Orange. The current work concentrates on richer bivariate and oneway analysis tools for users who want to move quickly from visual exploration to statistical summaries, model diagnostics, and reusable output tables.
+
+This fork currently adds two Visualize-category widgets:
+
+- **Fit Y by X** for continuous Y by continuous X bivariate analysis.
+- **Fit Y by X - Oneway** for continuous Y by categorical X group comparison.
+
+These widgets are designed as practical statistical companions to the existing Orange plotting widgets. They keep the standard `Data` input workflow, show analysis directly in the widget, and emit Orange data tables where downstream widgets can continue the workflow.
+
+### Fit Y by X
+
+The **Fit Y by X** widget provides JMP-style bivariate analysis for numeric X and Y variables. It extends the scatter plot experience with managed fit overlays, grouped fits, analysis reports, and optional output columns.
+
+Key capabilities include:
+
+- Linear, polynomial, centered polynomial, spline, LOWESS, mean, each-value, orthogonal/Deming, X-to-Y, Passing-Bablok, robust Huber, and Cauchy-style robust fits.
+- Density ellipse overlays with common levels, including 0.50, 0.90, 0.95, and 0.99.
+- Nonparametric density contours based on KDE.
+- Special fit forms such as transformed X/Y fits, no-intercept fit, fixed-intercept fit, fixed-slope fit, constrained line, and Y=X reference line.
+- Residual diagnostics and Bland-Altman analysis.
+- Group-by analysis for categorical/string grouping variables, with group-specific fit overlays and report sections.
+- Per-fit management controls for visibility, report visibility, color, line style, line width, and removal.
+- Copyable organized text reports for each fit.
+- Output data with predicted values, residuals, confidence limits, prediction limits, and fit coefficients when those outputs are meaningful for the selected method.
+
+Several statistical methods are practical approximations rather than formula-for-formula JMP reproductions. Reports explicitly label approximate methods such as local LOWESS, Passing-Bablok confidence/CUSUM summaries, Cauchy robust fit, and KDE contours.
+
+### Fit Y by X - Oneway
+
+The **Fit Y by X - Oneway** widget supports continuous response analysis across categorical groups. It is intended for quick group comparison, distribution review, and follow-up output tables.
+
+Key capabilities include:
+
+- Group summaries, quantiles, means, standard deviations, and standard errors.
+- Means/ANOVA reports with standardized labels and alpha handling.
+- Unequal-variance analysis, including Welch, Levene/Brown-Forsythe, and Bartlett-style variance tests.
+- Nonparametric group comparisons, including Kruskal-Wallis and Mann-Whitney paths where appropriate.
+- Pairwise comparisons, including Tukey-style comparisons, Games-Howell, and Dunnett-with-control approximations.
+- Robust group estimates, including Huber and Cauchy-style estimates.
+- Group normal quantile plot report data.
+- Optional output tables for summary statistics, ANOVA, oneway tests, robust estimates, and pairwise comparisons.
+
+The widget follows Orange conventions for settings, reports, and outputs while using `numpy` and `scipy` for practical statistical parity.
+
+### Running this fork from source
+
+If you are working from this repository checkout, use the local launcher:
+
+```Shell
+./run-orange-source.sh
+```
+
+If the script is not executable yet, run:
+
+```Shell
+chmod +x run-orange-source.sh
+./run-orange-source.sh
+```
+
+The new widgets are available from the **Visualize** category after startup.
+
 <p align="center">
     <a href="https://orange.biolab.si/download">
     <img src="https://raw.githubusercontent.com/irgolic/orange3/README-shields/distribute/orange-example-tall.png" alt="Example Workflow">
