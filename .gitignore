@@ -42,3 +42,4 @@ htmlcov/*
 
 .tox
 pip-wheel-metadata/
+JMP documentation/
